@@ -141,12 +141,17 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-3">
             <span className="text-slate-500 text-sm">Designed by</span>
-            <img 
-            onClick={() => (window.location.href = 'https://wakeupsolution.com/')}}
-              src="/wakeup.png" 
-              alt="WakeUp Solution Logo" 
-              className="h-8 w-auto object-contain" 
-            />
+            <a
+  href="https://wakeupsolution.in/"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <img
+    src="/wakeup.png"
+    alt="WakeUp Solution Logo"
+    className="h-8 w-auto object-contain cursor-pointer"
+  />
+</a>
           </div>
         </div>
 
