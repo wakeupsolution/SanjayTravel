@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Header from './components/header'; 
+import { useRouter } from "next/navigation";
 import { 
   MapPin, CheckCircle2, ArrowRight, 
   Plane, Bus, Train, Map, BookOpen, FileCheck, Landmark,
@@ -11,6 +12,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion'; 
 import Footer from './components/footer'; // Importing the Footer component
 export default function HeroPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState('indian');
   
   // Reusable animation variant for smooth fade-up effects
@@ -75,10 +77,10 @@ export default function HeroPage() {
               Planning for a trip? We will organize your trip with the best places and within the best budget guaranteed.
             </motion.p>
             <motion.div variants={fadeUpVariant} className="flex flex-wrap gap-5">
-              <button className="px-8 py-3.5 bg-orange-500 text-white font-medium rounded-sm hover:bg-orange-600 hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-black/20">
+              <button onClick={() => {router.push('./Contactus')}} className="px-8 py-3.5 bg-orange-500 text-white font-medium rounded-sm hover:bg-orange-600 hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-black/20">
                 Book A Trip
               </button>
-              <button className="px-8 py-3.5 bg-transparent text-white font-medium border border-white/40 rounded-sm hover:bg-white/10 hover:border-white hover:-translate-y-0.5 transition-all duration-300">
+              <button onClick={() => {router.push('./Packages')}} className="px-8 py-3.5 bg-transparent text-white font-medium border border-white/40 rounded-sm hover:bg-white/10 hover:border-white hover:-translate-y-0.5 transition-all duration-300">
                 Explore Destinations
               </button>
             </motion.div>
@@ -134,7 +136,7 @@ export default function HeroPage() {
                 </li>
               ))}
             </motion.ul>
-            <motion.button variants={fadeUpVariant} className="bg-orange-500 text-white font-medium px-8 py-3.5 rounded hover:bg-orange-600 transition-all flex items-center gap-2.5 shadow-lg shadow-orange-500/30 hover:-translate-y-1">
+            <motion.button onClick={() => {router.push('./about')}} variants={fadeUpVariant} className="bg-orange-500 text-white font-medium px-8 py-3.5 rounded hover:bg-orange-600 transition-all flex items-center gap-2.5 shadow-lg shadow-orange-500/30 hover:-translate-y-1">
               Read More <ArrowRight size={20} />
             </motion.button>
           </motion.div>
@@ -153,7 +155,7 @@ export default function HeroPage() {
           <motion.div variants={fadeUpVariant} className="lg:col-span-2 flex flex-col justify-center items-start text-left p-4 md:pr-12 lg:mb-0 mb-8">
             <h4 className="text-orange-500 font-serif italic text-2xl mb-4 tracking-wider ">Our Services</h4>
             <h2 className="text-4xl md:text-5xl font-bold font-serif text-slate-900 leading-[1.2] mb-8">What We Offer For Our Great Packages</h2>
-            <button className="bg-orange-500 text-white font-medium px-8 py-3.5 rounded hover:bg-orange-600 transition-all flex items-center gap-2 shadow-lg shadow-orange-500/30 hover:-translate-y-1">
+            <button onClick={() => {router.push('./Contactus')}} className="bg-orange-500 text-white font-medium px-8 py-3.5 rounded hover:bg-orange-600 transition-all flex items-center gap-2 shadow-lg shadow-orange-500/30 hover:-translate-y-1">
               Schedule a Visit <ArrowRight size={18} />
             </button>
           </motion.div>
