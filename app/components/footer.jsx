@@ -142,6 +142,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <span className="text-slate-500 text-sm">Designed by</span>
             <img 
+            onClick={() => window.open('https://wakeupsolution.com', '_blank')}
               src="/wakeup.png" 
               alt="WakeUp Solution Logo" 
               className="h-8 w-auto object-contain" 
